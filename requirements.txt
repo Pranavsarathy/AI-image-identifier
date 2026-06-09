@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+python-multipart
+opencv-python
+numpy
+Pillow
+authlib
+httpx
+sqlalchemy
+itsdangerous
+python-dotenv
