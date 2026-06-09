@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AI Image Finder</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .login-container {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .auth-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+            background: white;
+            color: black;
+        }
+        .auth-btn:hover {
+            background: #f1f5f9;
+        }
+        .google-icon {
+            width: 20px;
+        }
+        .divider {
+            margin: 2rem 0;
+            color: var(--text-secondary);
+            position: relative;
+        }
+        .divider::before, .divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: var(--glass-border);
+        }
+        .divider::before { left: 0; }
+        .divider::after { right: 0; }
+        
+        input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(15, 23, 42, 0.4);
+            color: white;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="container glass-panel login-container">
+        <header style="margin-bottom: 2rem;">
+            <h2>Welcome Back</h2>
+            <p>Sign in to continue</p>
+        </header>
+
+        <!-- Google Login -->
+        <a href="/login/google" style="text-decoration: none;">
+            <button class="auth-btn">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="google-icon">
+                Sign in with Google
+            </button>
+        </a>
+
+        <div class="divider">OR</div>
+
+        <!-- Email OTP Login -->
+        <div id="email-section">
+            <input type="email" id="email-input" placeholder="Enter your email" required>
+            <button id="request-otp-btn" class="glow-on-hover">Send OTP</button>
+        </div>
+
+        <div id="otp-section" hidden>
+            <p style="margin-bottom: 1rem; color: var(--text-secondary); font-size: 0.9rem;">Check your terminal for the mock OTP code.</p>
+            <input type="text" id="otp-input" placeholder="Enter 6-digit OTP" required>
+            <button id="verify-otp-btn" class="glow-on-hover">Verify & Login</button>
+        </div>
+    </div>
+
+    <script>
+        const requestBtn = document.getElementById('request-otp-btn');
+        const verifyBtn = document.getElementById('verify-otp-btn');
+        const emailInput = document.getElementById('email-input');
+        const otpInput = document.getElementById('otp-input');
+        const emailSection = document.getElementById('email-section');
+        const otpSection = document.getElementById('otp-section');
+
+        let userEmail = "";
+
+        requestBtn.addEventListener('click', async () => {
+            const email = emailInput.value;
+            if (!email) return alert("Please enter an email");
+
+            const formData = new FormData();
+            formData.append('email', email);
+
+            try {
+                const res = await fetch('/login/otp/request', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (res.ok) {
+                    userEmail = email;
+                    emailSection.hidden = true;
+                    otpSection.hidden = false;
+                } else {
+                    alert("Failed to send OTP");
+                }
+            } catch (err) {
+                alert("Error sending request");
+            }
+        });
+
+        verifyBtn.addEventListener('click', async () => {
+            const otp = otpInput.value;
+            if (!otp) return alert("Please enter OTP");
+
+            const formData = new FormData();
+            formData.append('email', userEmail);
+            formData.append('otp', otp);
+
+            try {
+                const res = await fetch('/login/otp/verify', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    window.location.href = "/";
+                } else {
+                    alert("Invalid OTP");
+                }
+            } catch (err) {
+                alert("Error verifying OTP");
+            }
+        });
+    </script>
+</body>
+</html>

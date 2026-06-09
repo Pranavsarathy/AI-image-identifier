@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Difference Finder</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="container glass-panel">
+        <header>
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+                <div>
+                    <h1>Spot the Difference</h1>
+                    <p>Lightning fast, AI-powered image comparison.</p>
+                </div>
+                <button id="logout-btn" class="secondary-btn" style="width: auto; padding: 0.5rem 1rem; margin: 0;">Logout</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="drop-zone" id="ref-zone">
+                    <span class="drop-icon">🖼️</span>
+                    <h3>Reference Image</h3>
+                    <p>Drag & Drop or Click</p>
+                    <input type="file" id="ref-input" accept="image/*" hidden>
+                    <img id="ref-preview" class="preview" hidden>
+                </div>
+                
+                <div class="drop-zone" id="test-zone">
+                    <span class="drop-icon">🔍</span>
+                    <h3>Test Image</h3>
+                    <p>Drag & Drop or Click</p>
+                    <input type="file" id="test-input" accept="image/*" hidden>
+                    <img id="test-preview" class="preview" hidden>
+                </div>
+            </div>
+
+            <button id="compare-btn" class="glow-on-hover" disabled>Compare Images</button>
+
+            <div class="result-section" id="result-section" hidden>
+                <h2>Comparison Result</h2>
+                <div class="result-container">
+                    <div class="loading-spinner" id="loading" hidden></div>
+                    <img id="result-img" alt="Result with highlighted differences">
+                </div>
+                <button id="reset-btn" class="secondary-btn">Try Another</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
